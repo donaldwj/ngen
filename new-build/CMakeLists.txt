@@ -13,4 +13,7 @@ file(APPEND "${CMAKE_BINARY_DIR}/setup_env.sh" "")
 #include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FindSQLite3Ngen.cmake)
 
 # search for the HDF5 library using the custom FindHDF5Ngen.cmake module
-include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FindHDF5Ngen.cmake)
+#include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FindHDF5Ngen.cmake)
+
+# search for the NetCDF library using the custom FindNetCDFNegn.cmake module
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FindNetCDFNegn.cmake)
