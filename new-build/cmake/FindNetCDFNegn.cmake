@@ -44,8 +44,16 @@ else()
     set(ENV{CPPFLAGS},"-I${NGEN_DISTRIBUTION_DIR}/include")
     set(ENV{LDFLAGS},"-L${NGEN_DISTRIBUTION_DIR}/lib")
     set(ENV{PATH},"${NGEN_DISTRIBUTION_DIR}/bin:$ENV{PATH}")
-    set(ENV{ac_cv_func_MPI_Comm_f2c},"yes")
-    set(ENV{ac_cv_func_MPI_Info_f2c},"yes")
+
+    #test to see if mpicc is the mpi being used
+    execute_process(
+        COMMAND bash -c "mpirun --version | grep -qi mpich" 
+        RESULT_VARIABLE IS_MPI_CH)
+    
+    if(IS_MPI_CH EQUAL 0)
+        set(ENV{ac_cv_func_MPI_Comm_f2c},"yes")   #bugfix for mpich 
+        set(ENV{ac_cv_func_MPI_Info_f2c},"yes")   #bugfix for mpich
+    endif()
 
     # Run the configure script to prepare the NetCDF build system
     message(STATUS "Running configure script for NetCDF C Library")
